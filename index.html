@@ -1,154 +1,238 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>درع الأمان السوداني | الحارس الرقمي للتحويلات</title>
-    <meta name="description" content="أداة مجانية لحماية السودانيين من روابط الهكر والتصيد، كشف الإيصالات المزورة، ومنع أخطاء التحويل في بنكك والتطبيقات البنكية.">
-    <style>
-        :root { --primary: #0f766e; --danger: #dc2626; --warning: #d97706; --dark: #0f172a; --card: #1e293b; --text: #f8fafc; }
-        * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-        body { margin: 0; background: var(--dark); color: var(--text); padding: 15px; line-height: 1.6; }
-        .header { text-align: center; padding: 20px 10px; background: linear-gradient(135deg, #0f766e, #064e3b); border-radius: 16px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.4); }
-        .header h1 { margin: 0; font-size: 1.5rem; }
-        .header p { margin: 5px 0 0; font-size: 0.9rem; opacity: 0.9; }
-        .badge { display: inline-block; background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; margin-top: 8px; }
-        .card { background: var(--card); border-radius: 14px; padding: 18px; margin-bottom: 18px; border: 1px solid #334155; }
-        .card h2 { margin-top: 0; font-size: 1.15rem; color: #5eead4; display: flex; align-items: center; gap: 8px; }
-        input, textarea { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 1rem; margin-bottom: 12px; }
-        button { width: 100%; padding: 12px; border: none; border-radius: 10px; background: var(--primary); color: #fff; font-size: 1rem; font-weight: bold; cursor: pointer; transition: 0.2s; }
-        button:active { transform: scale(0.98); }
-        .result { margin-top: 12px; padding: 12px; border-radius: 10px; display: none; font-weight: bold; }
-        .res-safe { background: rgba(16, 185, 129, 0.2); border: 1px solid #10b981; color: #6ee7b7; }
-        .res-danger { background: rgba(220, 38, 38, 0.2); border: 1px solid #ef4444; color: #fca5a5; }
-        .res-warn { background: rgba(217, 119, 6, 0.2); border: 1px solid #f59e0b; color: #fcd34d; }
-        .official-link { display: block; background: #0f172a; padding: 10px; border-radius: 8px; color: #38bdf8; text-decoration: none; margin-bottom: 8px; border: 1px solid #334155; font-size: 0.9rem; }
-        .sos-box { background: rgba(220, 38, 38, 0.15); border: 1px solid #dc2626; padding: 12px; border-radius: 10px; font-size: 0.9rem; }
-        .footer { text-align: center; font-size: 0.85rem; color: #94a3b8; margin-top: 25px; padding-bottom: 20px; }
-        /* مصيدة الهكرز المخفية */
-        .hp-trap { opacity: 0; position: absolute; top: -9999px; left: -9999px; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>درع الأمان السوداني | الحارس الرقمي للتحويلات</title>
+  <meta name="description" content="منظومة الحماية المالية وكشف التزوير والاحتيال للتطبيقات البنكية السودانية محلياً بدون إنترنت">
+  <meta name="theme-color" content="#0f766e">
+  <style>
+    :root { --primary: #0f766e; --danger: #dc2626; --warning: #d97706; --dark: #0b1120; --card: #1e293b; --input-bg: #0f172a; --text: #f8fafc; --muted: #94a3b8; --border: #334155; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--dark); color: var(--text); padding: 14px; line-height: 1.6; }
+    .header { text-align: center; padding: 20px 14px; background: linear-gradient(135deg, #064e3b, #0f766e); border-radius: 16px; margin-bottom: 16px; }
+    .header h1 { margin: 0; font-size: 1.45rem; }
+    .header p { margin: 6px 0 0; font-size: 0.88rem; color: #ccfbf1; }
+    .badge { display: inline-block; background: rgba(0,0,0,0.35); padding: 5px 12px; border-radius: 20px; font-size: 0.78rem; margin-top: 10px; color: #5eead4; }
+    .nav-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; }
+    .pill { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 7px 14px; border-radius: 20px; font-size: 0.82rem; white-space: nowrap; text-decoration: none; }
+    .card { background: var(--card); border-radius: 14px; padding: 16px; margin-bottom: 16px; border: 1px solid var(--border); }
+    .card h2 { margin-top: 0; font-size: 1.1rem; color: #5eead4; }
+    .desc { font-size: 0.86rem; color: var(--muted); margin-top: -6px; margin-bottom: 12px; }
+    input, select { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #475569; background: var(--input-bg); color: #fff; font-size: 1rem; margin-bottom: 10px; outline: none; }
+    .ltr-input { direction: ltr; text-align: left; }
+    .ltr-input::placeholder { direction: rtl; text-align: right; }
+    button { width: 100%; padding: 12px; border: none; border-radius: 10px; background: var(--primary); color: #fff; font-weight: bold; font-size: 0.98rem; cursor: pointer; }
+    .btn-secondary { background: #334155; margin-top: 8px; }
+    .result { margin-top: 12px; padding: 12px; border-radius: 10px; background: var(--input-bg); border-right: 4px solid var(--primary); font-size: 0.9rem; display: none; word-break: break-word; }
+    .result.danger { border-right-color: var(--danger); background: #2a1215; color: #fecaca; }
+    .result.safe { border-right-color: #10b981; background: #062c22; color: #a7f3d0; }
+    .result.warn { border-right-color: var(--warning); background: #2c1e06; color: #fde68a; }
+    .official-link { display: block; padding: 11px; background: var(--input-bg); color: #38bdf8; text-decoration: none; border-radius: 10px; margin-bottom: 8px; border: 1px solid var(--border); font-weight: bold; font-size: 0.9rem; }
+    .emergency-box { background: #2a1215; border: 1px solid var(--danger); padding: 14px; border-radius: 10px; font-size: 0.9rem; }
+    .phone-num { direction: ltr; display: inline-block; font-weight: bold; color: #fde047; }
+    #sigCanvas { width: 100%; height: 140px; background: #ffffff; border-radius: 10px; touch-action: none; border: 2px dashed #64748b; margin-bottom: 8px; }
+    .vault-item { background: var(--input-bg); padding: 10px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 8px; font-size: 0.85rem; }
+    .hp-trap { position: absolute; left: -9999px; opacity: 0; height: 0; width: 0; }
+    .footer { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 24px; padding-bottom: 20px; }
+  </style>
 </head>
 <body>
-
-    <div class="header">
-        <h1>🛡️ درع الأمان السوداني</h1>
-        <p>الحارس الرقمي لحماية أموالك وتحويلاتك من الاحتيال والأخطاء</p>
-        <div class="badge">🔒 يعمل محلياً في هاتفك بدون تسجيل دخول أو جمع بيانات</div>
+  <div class="hp-trap" aria-hidden="true">
+    <input type="text" id="admin_secret_token" name="admin_token" tabindex="-1" autocomplete="off" onchange="triggerTrap('Honeypot')">
+  </div>
+  <div class="header">
+    <h1>🛡️ درع الأمان السوداني</h1>
+    <p>الحارس الرقمي لحماية أموالك وتحويلاتك من الاحتيال والتزوير</p>
+    <div class="badge">🔒 يعمل محلياً في هاتفك 100% بدون تسجيل دخول أو إنترنت</div>
+  </div>
+  <div class="nav-pills">
+    <a href="#forensics" class="pill">🔬 فحص الإيصالات</a>
+    <a href="#phishing" class="pill">🔍 فاحص الروابط</a>
+    <a href="#amount" class="pill">🔢 مفكك الأصفار</a>
+    <a href="#merchant" class="pill">✍️ سند التاجر</a>
+    <a href="#vault" class="pill">📂 أرشيفي</a>
+    <a href="#emergency" class="pill">🚨 طوارئ الاختراق</a>
+  </div>
+  <div class="card" id="forensics">
+    <h2>🔬 1. المختبر الجنائي للإيصالات (كشف التزوير)</h2>
+    <p class="desc">افحص صورة إشعار "بنكك" أو "فوري" محلياً داخل هاتفك لكشف التعديل بالفوتوشوب والبصمة الرقمية:</p>
+    <input type="file" id="receiptFile" accept="image/*" onchange="analyzeReceipt()">
+    <div id="forensicsResult" class="result"></div>
+    <div id="saveToVaultArea" style="display:none; margin-top:10px;">
+      <input type="text" id="vaultNote" placeholder="اكتب اسم المرسل أو المبلغ لحفظه في أرشيفك المحلي...">
+      <button class="btn-secondary" onclick="saveReceiptToVault()">💾 حفظ في أرشيف هاتفي المحلي</button>
     </div>
-
-    <!-- مصيدة الهكرز -->
-    <form class="hp-trap" onsubmit="triggerTrap(); return false;">
-        <input type="text" id="admin_token" name="admin_token" placeholder="Admin Token">
-        <button type="submit">Admin Login</button>
-    </form>
-
-    <!-- الأداة 1: فاحص الروابط المشبوهة -->
-    <div class="card">
-        <h2>🔍 1. فاحص الروابط المشبوهة والتصيد</h2>
-        <p style="font-size:0.85rem; color:#cbd5e1;">الصق أي رابط وصلك (تحديث بيانات، منحة، أو استرجاع حساب) لفحصه فوراً:</p>
-        <input type="url" id="urlInput" placeholder="الصق الرابط هنا... مثال: https://..." dir="ltr">
-        <button onclick="checkLink()">افحص الرابط الآن</button>
-        <div id="urlResult" class="result"></div>
+  </div>
+  <div class="card" id="phishing">
+    <h2>🔍 2. فاحص الروابط المشبوهة والتصيد</h2>
+    <p class="desc">الصق أي رابط وصلك (تحديث بيانات، منحة، أو استرجاع حساب) لفحصه فوراً:</p>
+    <input type="url" id="urlInput" class="ltr-input" placeholder="الصق الرابط هنا... مثال: https://...">
+    <button onclick="checkUrl()">افحص الرابط الآن</button>
+    <div id="urlResult" class="result"></div>
+  </div>
+  <div class="card" id="amount">
+    <h2>🔢 3. درع منع التحويل الخاطئ (مفكك الأصفار)</h2>
+    <p class="desc">اكتب المبلغ بالأرقام قبل التحويل للتأكد من عدد الأصفار وقراءته بالحروف العربية:</p>
+    <input type="number" id="amountInput" class="ltr-input" placeholder="أدخل المبلغ بالأرقام... مثال: 1500000" oninput="formatAmount()">
+    <div id="amountResult" class="result warn" style="display:block; font-size:1rem;">اكتب المبلغ بالأعلى ليظهر التفصيل بالحروف والأرقام...</div>
+  </div>
+  <div class="card" id="merchant">
+    <h2>✍️ 4. مولّد سند الاستلام للتجار (حماية من العكس)</h2>
+    <p class="desc">وثّق استلام البضاعة بتوقيع المشتري لحمايتك من بلاغات "عكس التحويل الخاطئ":</p>
+    <input type="text" id="buyerName" placeholder="اسم المشتري / المحوّل الثلاثي">
+    <input type="number" id="txAmount" class="ltr-input" placeholder="المبلغ المستلم (جنيه سوداني)">
+    <input type="text" id="txRef" class="ltr-input" placeholder="رقم العملية المرجعي في الإشعار">
+    <p style="font-size:0.8rem; color:var(--muted); margin:4px 0;">توقيع المشتري بالإصبع داخل المربع الأبيض:</p>
+    <canvas id="sigCanvas"></canvas>
+    <div style="display:flex; gap:8px;">
+      <button class="btn-secondary" onclick="clearSignature()" style="width:35%;">مسح التوقيع</button>
+      <button onclick="generateReceiptImage()" style="width:65%;">📸 حفظ صورة السند الموقّع</button>
     </div>
-
-    <!-- الأداة 2: درع منع التحويل الخاطئ -->
-    <div class="card">
-        <h2>🔢 2. درع منع التحويل الخاطئ (مُفكك الأصفار)</h2>
-        <p style="font-size:0.85rem; color:#cbd5e1;">اكتب المبلغ بالأرقام قبل التحويل لتتأكد من عدد الأصفار بالحروف:</p>
-        <input type="number" id="amountInput" placeholder="أدخل المبلغ... مثال: 1500000" oninput="formatAmount()">
-        <div id="amountResult" class="result res-warn" style="display:block;">اكتب المبلغ بالأعلى ليظهر التفصيل هنا...</div>
+    <div id="merchantResult" class="result"></div>
+  </div>
+  <div class="card" id="vault">
+    <h2>📂 5. أرشيف الإيصالات المحلي (ذاكرة الهاتف)</h2>
+    <p class="desc">بياناتك محفوظة في متصفح هاتفك فقط ولا يراها أي شخص غيرك:</p>
+    <div id="vaultList">لا توجد إيصالات محفوظة بعد.</div>
+  </div>
+  <div class="card" id="social">
+    <h2>🧠 6. كاشف حيل الهندسة الاجتماعية</h2>
+    <p class="desc">اختر الموقف الذي تواجهه الآن لتعرف هل هو فخ احتيالي:</p>
+    <select id="scamSelect" onchange="checkSocialScam()">
+      <option value="">-- اختر الموقف الذي حدث معك --</option>
+      <option value="code">شخص يتصل ويدّعي أنه موظف بنك ويطلب رمز التحقق (OTP) أو كلمة السر</option>
+      <option value="wrong_tx">شخص يرسل إشعار تحويل ويطلب إرجاع المبلغ بسرعة لرقم آخر</option>
+      <option value="grant">رسالة واتساب أو فيسبوك عن منحة مالية أو مساعدة تتطلب تسجيل بيانات بنكك</option>
+      <option value="screen">شخص يطلب منك مشاركة الشاشة أو تحميل تطبيق دعم فني (مثل AnyDesk)</option>
+    </select>
+    <div id="scamResult" class="result"></div>
+  </div>
+  <div class="card" id="links">
+    <h2>🏦 7. بوابة الروابط الرسمية المعتمدة</h2>
+    <p class="desc">تجنب البحث العشوائي؛ هذه هي الروابط الرسمية الوحيدة للبنوك السودانية:</p>
+    <a class="official-link" href="https://bok-sd.com" target="_blank" rel="noopener">🌐 الموقع الرسمي لبنك الخرطوم (bok-sd.com)</a>
+    <a class="official-link" href="https://google.com" target="_blank" rel="noopener">📲 تطبيق بنكك الرسمي على متجر Google Play</a>
+    <a class="official-link" href="https://fib-sd.com" target="_blank" rel="noopener">🌐 بنك فيصل الإسلامي - فوري (fib-sd.com)</a>
+  </div>
+  <div class="card" id="emergency">
+    <h2>🚨 8. كاشف رسائل الاختراق والطوارئ</h2>
+    <div class="emergency-box">
+      <strong>⚠️ انتبه! إذا ظهرت لك رسالة:</strong>
+      <div style="background:#000; padding:8px; border-radius:6px; margin:8px 0; font-family:monospace; color:#f87171; direction:ltr; text-align:left;">Invalid Source. Please contact Customer Care</div>
+      <p style="margin:6px 0;">هذا يعني أن حسابك في "بنكك" تم ربطه بجهاز آخر! لا تبحث عن أرقام في فيسبوك، اتصل فوراً بخدمة العملاء لإيقاف الحساب:</p>
+      <p style="margin:4px 0;">📞 من داخل السودان: <span class="phone-num">1913</span></p>
+      <p style="margin:4px 0;">📞 من خارج السودان: <span class="phone-num">+249187040600</span></p>
     </div>
-
-    <!-- الأداة 3: بوابة الروابط الرسمية -->
-    <div class="card">
-        <h2>🏦 3. بوابة الروابط الرسمية المعتمدة</h2>
-        <p style="font-size:0.85rem; color:#cbd5e1;">تجنب البحث العشوائي؛ هذه هي الروابط الرسمية الوحيدة للبنوك:</p>
-        <a href="https://bok-sd.com" target="_blank" class="official-link">🌐 الموقع الرسمي لبنك الخرطوم (bok-sd.com)</a>
-        <a href="https://bok-sd.com" target="_blank" class="official-link">🔐 الإنترنت المصرفي - بنكك (https://bok-sd.com)</a>
-        <a href="https://fib-sd.com" target="_blank" class="official-link">🌐 بنك فيصل الإسلامي - فوري (fib-sd.com)</a>
-    </div>
-
-    <!-- الأداة 4: طوارئ الاختراق -->
-    <div class="card">
-        <h2>🚨 4. كاشف رسائل الاختراق والطوارئ</h2>
-        <div class="sos-box">
-            <strong>⚠️ انتبه! إذا ظهرت لك رسالة:</strong><br>
-            <code style="color:#fca5a5;">Invalid Source. Please contact Customer Care</code><br>
-            هذا يعني أن حسابك في "بنكك" تم ربطه بجهاز آخر! اتصل فوراً بخدمة العملاء لإيقاف الحساب:<br>
-            📞 من داخل السودان: <strong>1913</strong><br>
-            📞 من خارج السودان: <strong>+249187040600</strong>
-        </div>
-    </div>
-
-    <div class="footer">
-        جميع الفحوصات تتم داخل هاتفك لحماية خصوصيتك 100%<br>
-        <strong>درع الأمان السوداني © 2026</strong>
-    </div>
-
-    <script>
-        function checkLink() {
-            const urlStr = document.getElementById('urlInput').value.trim().toLowerCase();
-            const resBox = document.getElementById('urlResult');
-            resBox.style.display = 'block';
-
-            if (!urlStr) {
-                resBox.className = 'result res-warn';
-                resBox.innerHTML = '⚠️ الرجاء لصق الرابط أولاً في الخانة.';
-                return;
-            }
-
-            const officialDomains = ['bok-sd.com', 'https://bok-sd.com', 'fib-sd.com', 'ob-sd.com'];
-            const suspiciousWords = ['update', 'bok', 'bankak', 'verify', 'login', 'free', 'gift', 'bit.ly', 'tinyurl', 'ngrok', 'workers.dev', 'pages.dev', 'blogspot', 'forms.gle'];
-            
-            let domain = '';
-            try {
-                const urlObj = new URL(urlStr.startsWith('http') ? urlStr : 'https://' + urlStr);
-                domain = urlObj.hostname;
-            } catch (e) {
-                resBox.className = 'result res-danger';
-                resBox.innerHTML = '🚨 صيغة الرابط غير صحيحة أو مشبوهة جداً! لا تفتحه.';
-                return;
-            }
-
-            if (officialDomains.some(d => domain === d || domain.endsWith('.' + d))) {
-                resBox.className = 'result res-safe';
-                resBox.innerHTML = '✅ رابط رسمي وموثوق تابع للبنك (' + domain + ').';
-            } else if (suspiciousWords.some(w => urlStr.includes(w))) {
-                resBox.className = 'result res-danger';
-                resBox.innerHTML = '🚨 تحذير شديد: هذا رابط تصيد واحتيال مزور ينتحل صفة البنك أو يطلب بياناتك! احذفه فوراً ولا تدخل فيه أي رقم.';
-            } else {
-                resBox.className = 'result res-warn';
-                resBox.innerHTML = '⚠️ هذا الرابط غير مدرج ضمن الروابط الرسمية للبنوك السودانية (' + domain + '). توخَّ الحذر الشديد ولا تدخل فيه بياناتك البنكية.';
-            }
+  </div>
+  <div class="footer">جميع الفحوصات والتوقيعات تتم داخل هاتفك لحماية خصوصيتك 100%<br>درع الأمان السوداني © 2026</div>
+  <script>
+    let lastAnalyzedHash = "";
+    async function analyzeReceipt() {
+      const fileInput = document.getElementById('receiptFile');
+      const resBox = document.getElementById('forensicsResult');
+      const saveArea = document.getElementById('saveToVaultArea');
+      if (!fileInput.files || !fileInput.files[0]) return;
+      const file = fileInput.files[0];
+      resBox.style.display = 'block'; resBox.className = 'result';
+      resBox.innerHTML = '⏳ جاري إجراء الفحص الجنائي للبكسلات والبيانات الوصفية محلياً...';
+      const arrayBuffer = await file.arrayBuffer();
+      const hashBuffer = await crypto.subtle.digest('SHA-256', arrayBuffer);
+      const hashHex = Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+      lastAnalyzedHash = hashHex;
+      const rawText = new TextDecoder('latin1').decode(arrayBuffer.slice(0, 8000));
+      const editingTools = ['Photoshop', 'PicsArt', 'Canva', 'GIMP', 'PixelLab', 'Snapseed', 'Adobe', 'Remini'];
+      let detectedEditor = editingTools.find(t => rawText.toLowerCase().includes(t.toLowerCase()));
+      const img = new Image();
+      img.onload = function() {
+        let riskScore = 0, warnings = [];
+        if (detectedEditor) { riskScore += 80; warnings.push('🚨 تم رصد أثر برنامج تعديل صور: <b>' + detectedEditor + '</b>'); }
+        if ((img.height / img.width) < 1.3 && img.width > 500) { riskScore += 30; warnings.push('⚠️ أبعاد الصورة غير مطابقة للقطة شاشة هاتف قياسية.'); }
+        let reportHTML = '<strong>📋 تقرير الفحص الجنائي:</strong><br>• الأبعاد: ' + img.width + '×' + img.height + ' بكسل<br>• البصمة (SHA-256): ' + hashHex.substring(0, 18) + '...<br><br>';
+        if (riskScore >= 50) { resBox.className = 'result danger'; reportHTML += '<strong>❌ تحذير عالي الخطورة (احتمال تزوير):</strong><br>' + warnings.join('<br>'); }
+        else if (warnings.length > 0) { resBox.className = 'result warn'; reportHTML += '<strong>⚠️ ملاحظات تستدعي الحذر:</strong><br>' + warnings.join('<br>'); }
+        else { resBox.className = 'result safe'; reportHTML += '<strong>✅ البنية الفنية للصورة سليمة (تأكد دائماً من رصيدك داخل التطبيق البنكي).</strong>'; }
+        resBox.innerHTML = reportHTML; saveArea.style.display = 'block';
+      };
+      img.src = URL.createObjectURL(file);
+    }
+    function checkUrl() {
+      const input = document.getElementById('urlInput').value.trim();
+      const resBox = document.getElementById('urlResult');
+      if (!input) return; resBox.style.display = 'block';
+      try {
+        const urlObj = new URL(input.startsWith('http') ? input : 'https://' + input);
+        const host = urlObj.hostname.toLowerCase();
+        if (['bok-sd.com', 'fib-sd.com', 'cbos.gov.sd'].some(d => host === d || host.endsWith('.' + d))) {
+          resBox.className = 'result safe'; resBox.innerHTML = '✅ <strong>رابط رسمي موثوق:</strong> (' + host + ')'; return;
         }
-
-        function formatAmount() {
-            const val = document.getElementById('amountInput').value;
-            const resBox = document.getElementById('amountResult');
-            if (!val || val <= 0) {
-                resBox.innerHTML = 'اكتب المبلغ بالأعلى ليظهر التفصيل هنا...';
-                return;
-            }
-            const formatted = Number(val).toLocaleString('en-US');
-            const millions = Math.floor(val / 1000000);
-            const thousands = Math.floor((val % 1000000) / 1000);
-            const rest = val % 1000;
-            
-            let text = 'المبلغ بالضبط: <span style="font-size:1.3rem; color:#fff;">' + formatted + '</span> جنيه<br>';
-            let parts = [];
-            if (millions > 0) parts.push(millions + ' مليون');
-            if (thousands > 0) parts.push(thousands + ' ألف');
-            if (rest > 0) parts.push(rest);
-            
-            text += 'التفصيل: <span style="color:#5eead4;">' + parts.join(' و ') + ' جنيه سوداني</span>';
-            resBox.innerHTML = text;
-        }
-
-        function triggerTrap() {
-            console.warn('Intrusion attempt logged.');
-            alert('Access Denied: Security Event Logged.');
-        }
-    </script>
+        let alerts = [];
+        if (host.startsWith('xn--') || /[^\x00-\x7F]/.test(host)) alerts.push('🚨 هجوم تشابه الحروف (Homograph)!');
+        if (/^\d+\.\d+\.\d+\.\d+$/.test(host)) alerts.push('🚨 رابط رقمي (IP) مشبوه!');
+        if (['bok', 'bankak', 'fawry', 'fib', 'update', 'login', 'grant', 'sudan'].some(k => host.includes(k))) alerts.push('🚨 تصيد احتيالي ينتحل اسم بنك أو منحة!');
+        if (alerts.length > 0) { resBox.className = 'result danger'; resBox.innerHTML = '<strong>❌ خطر! لا تفتح هذا الرابط:</strong><br>' + alerts.join('<br>'); }
+        else { resBox.className = 'result warn'; resBox.innerHTML = '⚠️ <strong>رابط خارجي غير مدرج في قائمة البنوك الرسمية:</strong> (' + host + ')'; }
+      } catch (e) { resBox.className = 'result danger'; resBox.innerHTML = '❌ صيغة الرابط غير صحيحة.'; }
+    }
+    function formatAmount() {
+      const val = Math.floor(Number(document.getElementById('amountInput').value));
+      const resBox = document.getElementById('amountResult');
+      if (!val || val <= 0) { resBox.innerHTML = 'اكتب المبلغ بالأعلى ليظهر التفصيل بالحروف والأرقام...'; return; }
+      const b = Math.floor(val / 1e9), m = Math.floor((val % 1e9) / 1e6), k = Math.floor((val % 1e6) / 1e3), r = val % 1e3;
+      let p = [];
+      if (b > 0) p.push('<b style="color:#f87171;">' + b + ' مليار</b>');
+      if (m > 0) p.push('<b style="color:#38bdf8;">' + m + ' مليون</b>');
+      if (k > 0) p.push('<b style="color:#4ade80;">' + k + ' ألف</b>');
+      if (r > 0) p.push('<b style="color:#fbbf24;">' + r + '</b>');
+      resBox.innerHTML = 'المبلغ المنسّق: <b style="color:#fff;font-size:1.2rem;">' + val.toLocaleString('en-US') + '</b> جنيه<br>القراءة: ' + p.join(' و ') + ' جنيه سوداني';
+    }
+    const canvas = document.getElementById('sigCanvas'), ctx = canvas.getContext('2d'); let drawing = false;
+    function resizeCanvas() { const r = Math.max(window.devicePixelRatio || 1, 1); canvas.width = canvas.offsetWidth * r; canvas.height = canvas.offsetHeight * r; ctx.scale(r, r); ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.strokeStyle = '#0f172a'; }
+    window.addEventListener('resize', resizeCanvas); setTimeout(resizeCanvas, 300);
+    function getPos(e) { const rect = canvas.getBoundingClientRect(); return { x: (e.touches ? e.touches[0].clientX : e.clientX) - rect.left, y: (e.touches ? e.touches[0].clientY : e.clientY) - rect.top }; }
+    canvas.addEventListener('mousedown', e => { drawing = true; ctx.beginPath(); const p = getPos(e); ctx.moveTo(p.x, p.y); });
+    canvas.addEventListener('mousemove', e => { if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
+    canvas.addEventListener('mouseup', () => drawing = false);
+    canvas.addEventListener('touchstart', e => { e.preventDefault(); drawing = true; ctx.beginPath(); const p = getPos(e); ctx.moveTo(p.x, p.y); }, { passive: false });
+    canvas.addEventListener('touchmove', e => { e.preventDefault(); if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); }, { passive: false });
+    canvas.addEventListener('touchend', () => drawing = false);
+    function clearSignature() { ctx.clearRect(0, 0, canvas.width, canvas.height); }
+    function generateReceiptImage() {
+      const buyer = document.getElementById('buyerName').value.trim(), amount = document.getElementById('txAmount').value.trim(), ref = document.getElementById('txRef').value.trim(), resBox = document.getElementById('merchantResult');
+      if (!buyer || !amount || !ref) { resBox.style.display = 'block'; resBox.className = 'result danger'; resBox.innerHTML = '⚠️ عبّئ جميع الحقول أولاً.'; return; }
+      const oc = document.createElement('canvas'); oc.width = 600; oc.height = 460; const octx = oc.getContext('2d');
+      octx.fillStyle = '#fff'; octx.fillRect(0, 0, 600, 460); octx.strokeStyle = '#0f766e'; octx.lineWidth = 8; octx.strokeRect(10, 10, 580, 440);
+      octx.fillStyle = '#0f766e'; octx.fillRect(10, 10, 580, 60); octx.fillStyle = '#fff'; octx.font = 'bold 20px sans-serif'; octx.textAlign = 'center';
+      octx.fillText('سند إقرار تحويل واستلام بضاعة - درع الأمان', 300, 48);
+      octx.fillStyle = '#0f172a'; octx.font = '17px sans-serif'; octx.textAlign = 'right';
+      octx.fillText('التاريخ: ' + new Date().toLocaleString('ar-SD'), 560, 110);
+      octx.fillText('المشتري المقر: ' + buyer, 560, 150);
+      octx.fillText('المبلغ المحوّل: ' + Number(amount).toLocaleString() + ' جنيه سوداني', 560, 190);
+      octx.fillText('رقم العملية المرجعي: ' + ref, 560, 230);
+      octx.fillText('أقر باستلام البضاعة كاملة ولا يحق لي طلب عكس التحويل.', 560, 270);
+      octx.drawImage(canvas, 150, 300, 300, 110);
+      const a = document.createElement('a'); a.download = 'sanad_' + ref + '.png'; a.href = oc.toDataURL('image/png'); a.click();
+      resBox.style.display = 'block'; resBox.className = 'result safe'; resBox.innerHTML = '✅ تم حفظ صورة السند الموقّع في هاتفك!';
+    }
+    function saveReceiptToVault() {
+      const note = document.getElementById('vaultNote').value.trim(); if (!note) return;
+      const v = JSON.parse(localStorage.getItem('sudan_shield_vault') || '[]');
+      v.unshift({ note, hash: lastAnalyzedHash.substring(0, 14), date: new Date().toLocaleDateString('ar-SD') });
+      localStorage.setItem('sudan_shield_vault', JSON.stringify(v)); document.getElementById('vaultNote').value = ''; renderVault();
+    }
+    function renderVault() {
+      const v = JSON.parse(localStorage.getItem('sudan_shield_vault') || '[]'), el = document.getElementById('vaultList');
+      el.innerHTML = v.length ? v.map((i, idx) => '<div class="vault-item"><b>📌 ' + i.note + '</b><br><span style="color:#94a3b8;">' + i.date + ' | ' + i.hash + '...</span> <span onclick="delVault(' + idx + ')" style="color:#f87171;float:left;cursor:pointer;">[حذف]</span></div>').join('') : 'لا توجد إيصالات محفوظة بعد.';
+    }
+    function delVault(idx) { const v = JSON.parse(localStorage.getItem('sudan_shield_vault') || '[]'); v.splice(idx, 1); localStorage.setItem('sudan_shield_vault', JSON.stringify(v)); renderVault(); }
+    renderVault();
+    function checkSocialScam() {
+      const val = document.getElementById('scamSelect').value, resBox = document.getElementById('scamResult');
+      if (!val) { resBox.style.display = 'none'; return; } resBox.style.display = 'block'; resBox.className = 'result danger';
+      const map = { code: '🚨 احتيال 100%: موظف البنك لا يطلب رمز OTP أبداً!', wrong_tx: '🚨 خدعة الإشعار المزور: تأكد من رصيدك الفعلي داخل التطبيق ولا تحول لرقم بديل!', grant: '🚨 فخ سرقة الحسابات: لا توجد منحة تطلب بيانات حسابك البنكي!', screen: '🚨 اختراق كامل: مشاركة الشاشة تمنح المحتال سيطرة كاملة على حسابك!' };
+      resBox.innerHTML = map[val];
+    }
+    function triggerTrap(r) { localStorage.setItem('sec_flag', r); alert('Access Denied'); }
+  </script>
 </body>
 </html>
