@@ -1,0 +1,12 @@
+{
+  "name": "درع الأمان السوداني",
+  "short_name": "درع الأمان",
+  "description": "الحارس الرقمي لحماية أموالك وتحويلاتك من الاحتيال والتزوير",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0f766e",
+  "orientation": "portrait",
+  "lang": "ar",
+  "dir": "rtl"
+}
