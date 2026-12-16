@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html dir="rtl">
+<body style="background:#0f172a;color:#fff;font-family:sans-serif;text-align:center;padding:40px">
+  <h2>توليد أيقونات درع الأمان</h2>
+  <button onclick="dl(192)" style="padding:18px 25px;font-size:18px;margin:12px;background:#10b981;color:#fff;border:none;border-radius:10px">1. تحميل icon-192.png</button><br>
+  <button onclick="dl(512)" style="padding:18px 25px;font-size:18px;margin:12px;background:#10b981;color:#fff;border:none;border-radius:10px">2. تحميل icon-512.png</button>
+  <script>
+    function dl(s){
+      let c=document.createElement('canvas');c.width=c.height=s;let x=c.getContext('2d');
+      x.fillStyle='#0f172a';x.fillRect(0,0,s,s);
+      x.fillStyle='#10b981';x.beginPath();x.moveTo(s*.5,s*.12);x.lineTo(s*.2,s*.25);x.lineTo(s*.2,s*.47);
+      x.bezierCurveTo(s*.2,s*.67,s*.33,s*.85,s*.5,s*.9);x.bezierCurveTo(s*.67,s*.85,s*.8,s*.67,s*.8,s*.47);
+      x.lineTo(s*.8,s*.25);x.closePath();x.fill();
+      x.strokeStyle='#fff';x.lineWidth=s*.07;x.lineCap='round';x.lineJoin='round';
+      x.beginPath();x.moveTo(s*.36,s*.52);x.lineTo(s*.46,s*.62);x.lineTo(s*.66,s*.40);x.stroke();
+      let a=document.createElement('a');a.download='icon-'+s+'.png';a.href=c.toDataURL('image/png');a.click();
+    }
+  </script>
+</body>
+</html>
